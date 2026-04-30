@@ -1,0 +1,594 @@
+page {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding-top: 130rpx;
+  padding-bottom: 20rpx;
+}
+
+/* 顶部标题 */
+.header {
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 自定义提示框 */
+.custom-toast {
+  position: fixed;
+  top: 50rpx;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20rpx);
+  background: rgba(0, 0, 0, 0.904);
+  border-radius: 12rpx;
+  padding: 24rpx 48rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+
+.custom-toast.toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-icon {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.toast-text {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+/* 中心数据区域 */
+.center-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 0 60rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 每行 */
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+/* 统一卡片 */
+.card {
+  width: 180rpx;
+  height: 180rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  padding: 20rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.card-icon {
+  font-size: 60rpx;
+  line-height: 1;
+  margin-bottom: 4rpx;
+}
+
+.card-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+  text-align: center;
+}
+
+.card-data {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+  justify-content: center;
+}
+
+.card-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1;
+}
+
+.card-unit {
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+/* 告警指示器 */
+.alarm-indicator {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alarm-icon {
+  font-size: 24rpx;
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+.alarm-active {
+  opacity: 1;
+  filter: none;
+  animation: alarm-flash 1s infinite;
+}
+
+@keyframes alarm-flash {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* 告警状态样式 */
+.alarm-on {
+  border-color: rgba(255, 59, 48, 0.6) !important;
+  background: rgba(255, 59, 48, 0.12) !important;
+}
+
+.alarm-on .card-value {
+  color: #FF3B30 !important;
+  text-shadow: 0 0 20rpx rgba(255, 59, 48, 0.8) !important;
+  animation: value-pulse 1s infinite;
+}
+
+@keyframes value-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.alarm-off {
+  border-color: rgba(52, 199, 89, 0.2);
+  background: rgba(52, 199, 89, 0.05);
+}
+
+.alarm-off .card-value {
+  color: #34C759 !important;
+  text-shadow: 0 0 10rpx rgba(52, 199, 89, 0.3) !important;
+}
+
+/* 不同颜色主题 */
+.card-blue .card-value {
+  color: #4A9EFF;
+  text-shadow: 0 0 20rpx rgba(74, 158, 255, 0.5);
+}
+
+.card-blue {
+  border-color: rgba(74, 158, 255, 0.2);
+}
+
+.card-pink .card-value {
+  color: #FF6B9D;
+  text-shadow: 0 0 20rpx rgba(255, 107, 157, 0.5);
+}
+
+.card-pink {
+  border-color: rgba(255, 107, 157, 0.2);
+}
+
+.card-cyan .card-value {
+  color: #5CE5E5;
+  text-shadow: 0 0 20rpx rgba(92, 229, 229, 0.5);
+}
+
+.card-cyan {
+  border-color: rgba(92, 229, 229, 0.2);
+}
+
+.card-green .card-value {
+  color: #7ED321;
+  text-shadow: 0 0 20rpx rgba(126, 211, 33, 0.5);
+}
+
+.card-green {
+  border-color: rgba(126, 211, 33, 0.2);
+}
+
+.card-orange .card-value {
+  color: #FF9500;
+  text-shadow: 0 0 20rpx rgba(255, 149, 0, 0.5);
+}
+
+.card-orange {
+  border-color: rgba(255, 149, 0, 0.2);
+}
+
+.card-teal .card-value {
+  color: #5AC8FA;
+  text-shadow: 0 0 20rpx rgba(90, 200, 250, 0.5);
+}
+
+.card-teal {
+  border-color: rgba(90, 200, 250, 0.2);
+}
+
+.card-purple .card-value {
+  color: #AF52DE;
+  text-shadow: 0 0 20rpx rgba(175, 82, 222, 0.5);
+}
+
+.card-purple {
+  border-color: rgba(175, 82, 222, 0.2);
+}
+
+.card-power .card-value {
+  color: #5856D6;
+  text-shadow: 0 0 20rpx rgba(88, 86, 214, 0.5);
+}
+
+.card-power {
+  border-color: rgba(88, 86, 214, 0.2);
+}
+
+.card-kwh .card-value {
+  color: #FF9500;
+  text-shadow: 0 0 20rpx rgba(255, 149, 0, 0.5);
+}
+
+.card-kwh {
+  border-color: rgba(255, 149, 0, 0.2);
+}
+
+/* 控制卡片 */
+.card-control {
+  border-color: rgba(7, 193, 96, 0.3);
+  background: rgba(7, 193, 96, 0.05);
+}
+
+.card-control-status {
+  font-size: 40rpx;
+  font-weight: 900;
+  letter-spacing: 4rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.control-on {
+  color: #34C759;
+  text-shadow: 0 0 16rpx rgba(52, 199, 89, 0.6), 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.control-off {
+  color: #FF3B30;
+  text-shadow: 0 0 16rpx rgba(255, 59, 48, 0.6), 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.control-switch {
+  transform: scale(1);
+}
+
+/* 状态卡片 */
+.card-status {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card-status .card-status {
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-top: 4rpx;
+}
+
+.status-on {
+  color: #34C759;
+  text-shadow: 0 0 20rpx rgba(52, 199, 89, 0.5);
+}
+
+.status-off {
+  color: #FF3B30;
+  text-shadow: 0 0 20rpx rgba(255, 59, 48, 0.5);
+}
+
+/* 告警状态栏 */
+.alarm-bar {
+  width: 100%;
+  max-width: 680rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+  margin-top: 20rpx;
+}
+
+.alarm-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.alarm-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  justify-content: center;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.alarm-status-indicator {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.alarm-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.alarm-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  justify-content: center;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.alarm-status-indicator {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.alarm-item .alarm-on {
+  background: #FF3B30;
+  box-shadow: 0 0 12rpx rgba(255, 59, 48, 0.8);
+  animation: indicator-pulse 1s infinite;
+}
+
+.alarm-item .alarm-off {
+  background: #34C759;
+  box-shadow: 0 0 8rpx rgba(52, 199, 89, 0.5);
+}
+
+@keyframes indicator-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.alarm-item-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.alarm-text-on {
+  color: #FF3B30;
+  font-weight: bold;
+  animation: text-flash 1s infinite;
+}
+
+@keyframes text-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+
+
+
+
+.voltage{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.voltage_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.voltage_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.current{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.current_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.current_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.power{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.power_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.power_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.kwh{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.kwh_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.kwh_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.temperature{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.temp_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.temp_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.hum{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.hum_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.hum_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.ppm{
+  width: 285rpx;
+  height: 120rpx;
+  background-color: #12f753b1;
+  border-radius: 30rpx;    
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.ppm_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.ppm_data{
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.relay{
+  width: 285rpx;
+  height: 120rpx;
+  background: #ffffff;
+  border-radius: 30rpx;
+  box-shadow: 0rpx 0rpx 30rpx rgba(0, 0, 0, 0.1);  
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 40rpx;
+}
+.relay_text{
+  font-size: 40rpx;
+  font-weight: bold;
+}

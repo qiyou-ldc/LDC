@@ -1,0 +1,25 @@
+[ WXML 文件编译错误] ./pages/index/index.wxml
+expect end-tag `view`., near `row`
+  186 |         </view>
+  187 |       </view>
+> 188 |     </row>
+      |      ^
+  189 | 
+  190 |     <!-- 第三行 -->
+  191 |     <view class="row">
+at files://pages/index/index.wxml#188(env: Windows,mp,2.01.2510270; lib: 3.14.0)
+[渲染层错误] ReferenceError: SystemError (webviewScriptError)
+__route__ is not defined(env: Windows,mp,2.01.2510270; lib: 3.14.0)
+
+[ WXML 文件编译错误] ./pages/index/index.wxml
+expect end-tag `view`., near `row`
+  186 |         </view>
+  187 |       </view>
+> 188 |     </row>
+      |      ^
+  189 | 
+  190 |     <!-- 第三行 -->
+  191 |     <view class="row">
+at files://pages/index/index.wxml#188(env: Windows,mp,2.01.2510270; lib: 3.14.0)
+
+关于上述警告，点击查看更多信息：https://developers.weixin.qq.com/community/develop/doc/00008e041106f0259bb33530164409]

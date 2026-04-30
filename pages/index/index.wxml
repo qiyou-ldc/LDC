@@ -1,0 +1,129 @@
+<view class="container">
+  <view class="header">
+    <text class="title">智能电能监测</text>
+  </view>
+
+  <!-- 自定义提示框 -->
+  <view class="custom-toast {{showToast ? 'toast-show' : ''}}">
+    <text class="toast-icon">{{toastIcon}}</text>
+    <text class="toast-text">{{toastText}}</text>
+  </view>
+
+  <view class="center-grid">
+    <view class="row">
+      <view class="card card-blue {{voltage_alarm ? 'alarm-on' : 'alarm-off'}}">
+        <text class="card-icon">⚡</text>
+        <text class="card-label">电压</text>
+        <view class="card-data">
+          <text class="card-value">{{vol}}</text>
+          <text class="card-unit">V</text>
+        </view>
+        <view class="alarm-indicator">
+          <text class="alarm-icon {{voltage_alarm ? 'alarm-active' : ''}}">⚠️</text>
+        </view>
+      </view>
+      <view class="card card-pink {{current_alarm ? 'alarm-on' : 'alarm-off'}}">
+        <text class="card-icon">🔌</text>
+        <text class="card-label">电流</text>
+        <view class="card-data">
+          <text class="card-value">{{cur}}</text>
+          <text class="card-unit">A</text>
+        </view>
+        <view class="alarm-indicator">
+          <text class="alarm-icon {{current_alarm ? 'alarm-active' : ''}}">⚠️</text>
+        </view>
+      </view>
+      <view class="card card-power">
+        <text class="card-icon">💡</text>
+        <text class="card-label">功率</text>
+        <view class="card-data">
+          <text class="card-value">{{powr}}</text>
+          <text class="card-unit">W</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="card card-kwh">
+        <text class="card-icon">🔋</text>
+        <text class="card-label">用电量</text>
+        <view class="card-data">
+          <text class="card-value">{{kw}}</text>
+          <text class="card-unit">kWh</text>
+        </view>
+      </view>
+      <view class="card card-cyan {{temp_alarm ? 'alarm-on' : 'alarm-off'}}">
+        <text class="card-icon">🌡️</text>
+        <text class="card-label">温度</text>
+        <view class="card-data">
+          <text class="card-value">{{temp}}</text>
+          <text class="card-unit">℃</text>
+        </view>
+        <view class="alarm-indicator">
+          <text class="alarm-icon {{temp_alarm ? 'alarm-active' : ''}}">⚠️</text>
+        </view>
+      </view>
+      <view class="card card-green {{humidity_alarm ? 'alarm-on' : 'alarm-off'}}">
+        <text class="card-icon">💧</text>
+        <text class="card-label">湿度</text>
+        <view class="card-data">
+          <text class="card-value">{{hum}}</text>
+          <text class="card-unit">%</text>
+        </view>
+        <view class="alarm-indicator">
+          <text class="alarm-icon {{humidity_alarm ? 'alarm-active' : ''}}">⚠️</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="card card-orange {{smoke_alarm ? 'alarm-on' : 'alarm-off'}}">
+        <text class="card-icon">💨</text>
+        <text class="card-label">烟雾浓度</text>
+        <view class="card-data">
+          <text class="card-value">{{ppm}}</text>
+          <text class="card-unit">ppm</text>
+        </view>
+        <view class="alarm-indicator">
+          <text class="alarm-icon {{smoke_alarm ? 'alarm-active' : ''}}">⚠️</text>
+        </view>
+      </view>
+      <view class="card card-control">
+        <text class="card-control-status {{relay_switch ? 'control-on' : 'control-off'}}">{{relay_switch ? 'ON' : 'OFF'}}</text>
+        <text class="card-label">继电器</text>
+        <switch checked="{{relay_switch}}" bindchange="Operation_Relay" color="#07C160" class="control-switch"/>
+      </view>
+      <view class="card card-status">
+        <text class="card-icon">📊</text>
+        <text class="card-label">输出状态</text>
+        <text class="card-status {{relay_switch ? 'status-on' : 'status-off'}}">{{relay_switch ? '开启' : '关闭'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="alarm-bar">
+    <view class="alarm-title">⚠️ 告警状态</view>
+    <view class="alarm-list">
+      <view class="alarm-item">
+        <view class="alarm-status-indicator {{voltage_alarm ? 'alarm-on' : 'alarm-off'}}"></view>
+        <text class="alarm-item-text {{voltage_alarm ? 'alarm-text-on' : ''}}">电压告警</text>
+      </view>
+      <view class="alarm-item">
+        <view class="alarm-status-indicator {{current_alarm ? 'alarm-on' : 'alarm-off'}}"></view>
+        <text class="alarm-item-text {{current_alarm ? 'alarm-text-on' : ''}}">电流告警</text>
+      </view>
+      <view class="alarm-item">
+        <view class="alarm-status-indicator {{temp_alarm ? 'alarm-on' : 'alarm-off'}}"></view>
+        <text class="alarm-item-text {{temp_alarm ? 'alarm-text-on' : ''}}">温度告警</text>
+      </view>
+      <view class="alarm-item">
+        <view class="alarm-status-indicator {{humidity_alarm ? 'alarm-on' : 'alarm-off'}}"></view>
+        <text class="alarm-item-text {{humidity_alarm ? 'alarm-text-on' : ''}}">湿度告警</text>
+      </view>
+      <view class="alarm-item">
+        <view class="alarm-status-indicator {{smoke_alarm ? 'alarm-on' : 'alarm-off'}}"></view>
+        <text class="alarm-item-text {{smoke_alarm ? 'alarm-text-on' : ''}}">烟雾告警</text>
+      </view>
+    </view>
+  </view>
+</view>
